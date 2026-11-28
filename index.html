@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pin Galvani Cu–Ag · Hóa học 12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font:18px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 100% 0%,#b42791,transparent 60%),radial-gradient(ellipse at 0% 95%,#057fa1,transparent 58%),linear-gradient(120deg,#181654,#44228b);background-attachment:fixed}
+main{max-width:1300px;margin:auto;padding:clamp(20px,4vw,52px)}header p{margin:0;color:#ffe785;font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;margin:.18em 0 .38em}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{background:#151844;border:1px solid #ffffff40;border-radius:22px;padding:clamp(16px,3vw,32px);text-align:center;box-shadow:0 12px 32px #130b353b}h2{margin:0;font-size:clamp(1.2rem,2.5vw,1.65rem)}p{margin:.4em 0 .65em}.time{font-size:clamp(4.6rem,10vw,8rem);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.06em;line-height:1.15;color:#ffe785}.time.low{color:#ff9baf}progress{width:90%;height:12px;display:block;margin:12px auto 20px;accent-color:#4de8e1}.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}button{font:inherit;font-weight:800;padding:9px 15px;border:1px solid #ffffff50;border-radius:10px;color:#fff;background:#303266;cursor:pointer}button.primary{color:#171740;background:#ffe785;border-color:#ffe785}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #59fff4;outline-offset:3px}.status{min-height:1.55em;color:#aaf8f5;font-weight:750;margin:12px 0 0}.wheelwrap{width:min(100%,270px);aspect-ratio:1;position:relative;margin:10px auto 12px}.wheel{width:100%;height:100%;border-radius:50%;position:relative;border:5px solid #fff;box-shadow:0 0 24px #8264e98c;background:conic-gradient(from -22.5deg,#cf327f 0 45deg,#f9a737 45deg 90deg,#eddd58 90deg 135deg,#44d9ad 135deg 180deg,#61d9fc 180deg 225deg,#7c9cff 225deg 270deg,#a978ed 270deg 315deg,#f17eb3 315deg)}.wheel span{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(1rem,3vw,1.4rem);color:#171740;background:#fff;border-radius:100%;width:1.65em;line-height:1.65em}.hub{position:absolute;inset:42%;border:3px solid #fff;border-radius:50%;background:#191946}.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:26px;height:28px;background:white;clip-path:polygon(0 0,100% 0,50% 100%);z-index:1}.worksheet{text-align:left;margin-top:18px}.worksheet label{display:block;font-weight:700;margin-top:13px}.worksheet input{width:100%;max-width:540px;display:block;margin:5px 0;padding:10px 12px;border:2px solid #a7a6d4;border-radius:9px;background:#fff;color:#151844;font:inherit}.worksheet input.right{border-color:#16ba80}.worksheet input.wrong{border-color:#ff7895}.worksheet .buttons{justify-content:flex-start;margin-top:15px}.feedback{margin:.35em 0;color:#ffe785;font-size:.95em}.worksheet input:focus-visible{outline:3px solid #59fff4;outline-offset:2px}details{margin-top:17px;padding:12px 18px;border-radius:13px;background:#151844}summary{font-weight:750;cursor:pointer}ol{margin:.55em 0;padding-left:1.4em}li+li{margin-top:.35em}@media(max-width:700px){.grid{grid-template-columns:1fr}} 
+header{border-radius:18px;padding:16px 22px;margin-bottom:18px;background:linear-gradient(105deg,#c61a5d,#921cbc)}header h1{margin-bottom:0}.worksheet select,.worksheet textarea{width:100%;font:inherit;padding:9px 10px;border-radius:9px;border:2px solid #a7a6d4;color:#151844;background:#fff}.worksheet textarea{margin-top:6px;min-height:88px;resize:vertical}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.worksheet select.right{border-color:#16ba80}.worksheet select.wrong{border-color:#ff7895}.palette{color:#aaf8f5}.worksheet table{border-collapse:collapse;margin-top:10px;max-width:100%}.worksheet th,.worksheet td{padding:4px 14px;border-bottom:1px solid #ffffff55;text-align:left}.worksheet details{border:1px solid #ffffff55}
+
+body{color:#112e4c;background:linear-gradient(135deg,#ffc2d1 0%,transparent 62%),linear-gradient(22deg,#67d8ed,#fff5c8 54%,#ffe16c)}
+main{max-width:none;padding:0 0 24px}
+header{margin:0;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 22px;background:radial-gradient(circle at 58% 2%,#ffffff24 0 72px,transparent 73px),linear-gradient(105deg,#d71d72,#7334f2 56%,#117b96);color:#fff}
+header h1{font:700 clamp(1.8rem,3.8vw,3.5rem)/1.12 Cambria,Georgia,serif;margin:.18em 0 0}
+.timing{display:grid;grid-template-columns:auto auto;align-items:center;gap:5px 10px}
+.time{font:900 clamp(2.3rem,4vw,3.6rem)/1.1 Cambria,Georgia,serif;color:#112e4c;background:#fff;padding:7px 12px;border-radius:14px}
+.time.low{color:#a91850}.actions{display:flex;flex-wrap:wrap;gap:5px}.actions button{font-size:.82rem;padding:6px 9px}#openWheel{width:100%}
+progress{grid-column:1/-1;margin:0;width:100%;height:6px}
+.board{max-width:1550px;margin:auto;padding:20px;display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+section.worksheet,dialog{background:#fffefa;color:#112e4c;border:0;border-radius:20px;padding:20px;box-shadow:0 12px 28px #16324726;margin:0}
+h2{font-family:Cambria,Georgia,serif}.palette{color:#264d69;font-weight:650}
+button{background:#fff;color:#112e4c;border:2px solid #112e4c}
+button.primary{background:#a85616;color:#fff;border-color:#a85616}
+.status{color:#164664}.worksheet details{background:#eff5fa;border:1px solid #c4d3e1}.worksheet th,.worksheet td{border-color:#c4d3e1}
+.worksheet textarea,.worksheet select{border:2px dashed #819ab5}.worksheet select.right{border-color:#08734d;background:#e5f9ed}.worksheet select.wrong{border-color:#a42154;background:#fff0f5}
+dialog{text-align:center;width:min(94vw,400px);margin:auto}dialog::backdrop{background:#112e4c88}
+@media(max-width:900px){header{flex-wrap:wrap}.timing{max-width:100%}}@media(max-width:720px){.board{grid-template-columns:1fr;padding:12px}.timing{grid-template-columns:1fr}.time{text-align:center}}
+.lab{position:relative;width:min(100%,460px);height:230px;margin:12px auto;background:linear-gradient(140deg,#dffbff,#f9e6ff);border-radius:18px}.beaker{position:absolute;bottom:15px;left:30%;width:40%;height:127px;border:4px solid #244c6c;border-top:0;border-radius:0 0 18px 18px;overflow:hidden}.liquid{position:absolute;inset:32px 0 0;background:var(--solution);transition:background .65s}.strip{position:absolute;top:12px;left:46%;width:8%;height:110px;background:var(--metal);border:2px solid #334563;border-radius:5px;transition:transform .55s}.dipped .strip{transform:translateY(76px)}.reacted .liquid{background:var(--after)}.deposit{position:absolute;inset:58% 0 0;opacity:0;background:var(--deposit);transition:opacity .6s}.reacted .deposit{opacity:1}.worksheet textarea{min-height:56px}.worksheet a{color:#174c77}
+.series{display:flex;flex-wrap:wrap;gap:5px}.series span{padding:5px 7px;background:#e2f4fa;border-radius:6px;font-weight:700}.series .focus{background:#265c89;color:white}.trend{color:#25486b;font-weight:700;margin-top:8px}.alpha{display:grid;grid-template-columns:1fr 1fr;max-width:380px;margin:auto;text-align:center;column-gap:18px}.alpha span{background:#e1effb;border-radius:9px;padding:6px;font-weight:800}.alpha span:nth-last-child(-n+2){background:#ffe9cf}.alpha svg{width:100%;height:54px;grid-column:1/-1}.liquid i{display:none;position:absolute;bottom:6px;width:11px;height:11px;border:2px solid #406f87;border-radius:50%;animation:bubble 1.2s infinite}.gas .liquid i{display:block}.liquid i:nth-child(1){left:34%}.liquid i:nth-child(2){left:50%;animation-delay:.28s}.liquid i:nth-child(3){left:62%;animation-delay:.6s}.consumed .strip{opacity:.28}@keyframes bubble{to{transform:translateY(-64px);opacity:.2}}@media(prefers-reduced-motion:reduce){.liquid i{animation:none}}.cell{text-align:center;background:linear-gradient(135deg,#e8fcff,#fff0fa);border-radius:16px;padding:14px;margin:14px 0}.voltmeter{display:inline-grid;padding:8px 20px;border:2px solid #496782;border-radius:12px;background:#fff;font-weight:700}.voltmeter output{font:bold 1.7rem monospace}.leads,.vessels{display:flex;align-items:center;justify-content:space-around;gap:8px;margin:10px auto}.leads span{font-size:.85em}.cup{display:grid;min-width:27%;padding:8px 5px;border:3px solid #426582;border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(#ffffff55 30%,#a8ddfa 30%)}.silver{background:linear-gradient(#ffffff55 30%,#e9eef6 30%)}.cup strong{justify-self:center;color:white;background:#a9542d;border-radius:4px;padding:8px 12px}.silver strong{background:#586d86}.cup span{font-size:.8em;margin:5px 0}.bridge{border:2px dashed #71889c;border-radius:11px;padding:5px;font-size:.8em;color:#315573}.bridged .bridge{border-style:solid;background:#fff1ae}.wired .leads span{font-weight:800}button[aria-pressed=true]{background:#e0f6ef;color:#163d50}.worksheet a{color:#174c77}.cell-diagram{display:block;width:100%;height:auto;max-height:360px;margin:auto}.cell-diagram text{text-anchor:middle;fill:#112e4c}.diagram-label{font:bold 17px system-ui,sans-serif}.diagram-reading{font:bold 27px monospace}.cell-diagram .electrode{fill:white;font:bold 20px system-ui,sans-serif}.salt-bridge,.meter-wires{visibility:hidden}.bridged .salt-bridge,.wired .meter-wires{visibility:visible}.wire-cu,.reversed .wire-ag{stroke:#202939}.wire-ag,.reversed .wire-cu{stroke:#cc273a}#fs{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,#12304f 0%,#6a11cb 55%,#00c6ff 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff;text-align:center;padding:20px}
+#fs h2{margin:0;font:700 clamp(30px,5vw,56px) Cambria,Georgia,serif}
+#fs p{margin:0;font-size:clamp(16px,2vw,22px);color:#e6e2ff}
+#fs button.go{font-size:clamp(18px,2.4vw,28px);padding:16px 34px;border-radius:14px;background:#ffd54a;color:#12304f;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#fs .skip{background:transparent;border:0;color:#fff;text-decoration:underline;cursor:pointer;font-size:15px}
+
+#fs[hidden]{display:none}
+</style>
+</head>
+<body>
+<section id="fs" role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+  <p>HÓA HỌC 12 · BÀI 15 · CÂU 6</p>
+  <h2 id="fsTitle">Thí nghiệm ảo: Pin Galvani Cu–Ag</h2>
+  <button class="go" id="fsgo" type="button" autofocus>⛶ VÀO TOÀN MÀN HÌNH</button>
+  <p id="fsHelp" role="status">Bấm nút này hoặc nhấn Enter để bắt đầu</p>
+  <button class="skip" id="fsno" type="button">Tiếp tục không toàn màn hình</button>
+</section>
+<main inert>
+<header>
+<div class="heading"><p>HÓA HỌC 12 · BÀI 15</p><h1>Pin Galvani Cu–Ag</h1></div>
+<div class="timing">
+<div class="time" id="clock" role="timer">02:00</div>
+<div class="actions"><button class="primary" id="start">Bắt đầu 120 giây</button><button id="pause" disabled>Tạm dừng</button><button id="reset">Đặt lại</button>
+<button id="fullscreen" type="button" aria-pressed="false">Toàn màn hình</button><button id="openWheel">Quay chọn nhóm phát biểu</button></div>
+<progress id="progress" max="120" value="120" aria-label="Thời gian còn lại"></progress>
+</div>
+</header>
+<div class="board">
+<section class="worksheet">
+<h2>Lắp và đo pin Cu–Ag</h2>
+<p>Lắp cầu muối, nối vôn kế rồi đóng mạch để đọc số chỉ. Thử đảo hai que đo.</p>
+<div class="cell" id="cell">
+<svg class="cell-diagram" viewBox="0 0 620 340" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">Sơ đồ pin Galvani Cu–Ag</title>
+<desc id="diagramDesc">Hai cốc dung dịch với điện cực Cu và Ag. Cầu muối chữ U và dây dẫn xuất hiện khi lắp. Số chỉ và chiều electron được đọc bên dưới sơ đồ.</desc>
+<rect x="208" y="12" width="204" height="87" rx="14" fill="#fff" stroke="#426582" stroke-width="3"/>
+<text x="310" y="38" class="diagram-label">Vôn kế</text>
+<text x="310" y="73" id="reading" class="diagram-reading">— V</text>
+<path d="M55 208V290Q55 307 73 307H211Q229 307 229 290V208Z" fill="#a8ddfa" stroke="#426582" stroke-width="3"/>
+<path d="M391 208V290Q391 307 409 307H547Q565 307 565 290V208Z" fill="#e9eef6" stroke="#426582" stroke-width="3"/>
+<path d="M55 184V208M229 184V208M391 184V208M565 184V208" stroke="#426582" stroke-width="3"/>
+<rect x="102" y="169" width="35" height="111" rx="4" fill="#a9542d"/>
+<rect x="483" y="169" width="35" height="111" rx="4" fill="#586d86"/>
+<text x="119" y="240" class="electrode">Cu</text><text x="501" y="240" class="electrode">Ag</text>
+<g class="salt-bridge">
+<path d="M194 258V163Q194 149 208 149H412Q426 149 426 163V258" fill="none" stroke="#775713" stroke-width="19" stroke-linecap="round"/>
+<path d="M194 258V163Q194 149 208 149H412Q426 149 426 163V258" fill="none" stroke="#ffe278" stroke-width="13" stroke-linecap="round"/>
+<text x="310" y="177" class="diagram-label">Cầu muối</text>
+</g>
+<g class="meter-wires" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path class="wire-cu" d="M260 99V119H119V170"/>
+<path class="wire-ag" d="M360 99V119H501V170"/>
+</g>
+<text x="142" y="327" class="diagram-label">CuSO₄ 1 M</text><text x="478" y="327" class="diagram-label">AgNO₃ 1 M</text>
+</svg>
+<div class="leads"><span id="cuLead">Chưa nối</span><span id="agLead">Chưa nối</span></div>
+</div>
+<div class="buttons"><button id="bridge" aria-pressed="false">Lắp cầu muối</button><button id="wire" aria-pressed="false">Nối vôn kế</button><button class="primary" id="closeCircuit" aria-pressed="false" disabled>Đóng mạch</button><button id="reverse" aria-pressed="false" disabled>Đảo que đo</button><button id="resetCell">Đặt lại pin</button></div>
+<p id="cellStatus" class="status" role="status"></p>
+<details><summary>Thế điện cực chuẩn để tra cứu</summary><p>E°(Cu²⁺/Cu) = +0,340 V<br>E°(Ag⁺/Ag) = +0,799 V</p></details>
+</section>
+<section class="worksheet">
+<h2>Phiếu học tập</h2><p id="timerStatus" class="status" role="status">Sẵn sàng</p>
+<label for="obs">Quan sát · Ghi số chỉ khi đóng mạch và khi đảo que đo.</label><textarea id="obs"></textarea>
+<label for="electrodes">a) Xác định anode, cathode. Viết hai bán phản ứng và phương trình tổng.</label><textarea id="electrodes"></textarea>
+<label for="emf">b) Tính sức điện động chuẩn và đối chiếu số chỉ vôn kế khi que đỏ nối Ag.</label><textarea id="emf"></textarea>
+<label for="flow">c) Electron chuyển động theo chiều nào qua dây dẫn?</label><textarea id="flow"></textarea>
+<details><summary>Xem đáp án</summary>
+<p><strong>a)</strong> Anode (−), Cu: Cu → Cu²⁺ + 2e⁻. Cathode (+), Ag: 2Ag⁺ + 2e⁻ → 2Ag. Tổng: Cu + 2Ag⁺ → Cu²⁺ + 2Ag.</p>
+<p><strong>b)</strong> E° pin = 0,799 − 0,340 = 0,459 V. Vôn kế chỉ +0,459 V khi que đỏ nối Ag và −0,459 V khi đảo que.</p>
+<p><strong>c)</strong> Electron đi từ Cu đến Ag qua mạch ngoài. Đảo que đo chỉ đổi dấu số chỉ.</p>
+</details>
+</section>
+</div>
+<dialog id="wheelDialog" aria-labelledby="wheelTitle">
+<h2 id="wheelTitle">Vòng quay 8 nhóm</h2>
+<div class="wheelwrap" role="img" aria-label="Vòng quay gồm các nhóm từ 1 đến 8"><div class="pointer"></div><div class="wheel" id="wheel"></div><div class="hub"></div></div>
+<div class="buttons"><button class="primary" id="spin">Quay chọn nhóm</button><button id="closeWheel">Đóng</button></div>
+<p id="result" class="status" role="status">Chọn ngẫu nhiên nhóm phát biểu</p>
+</dialog>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const state = {bridge:false, wire:false, closed:false, reversed:false};
+const controls = {
+ bridge:['bridge','Lắp cầu muối','Tháo cầu muối'],
+ wire:['wire','Nối vôn kế','Ngắt vôn kế'],
+ closed:['closeCircuit','Đóng mạch','Mở mạch'],
+ reversed:['reverse','Đảo que đo','Đưa que đo về ban đầu']
+};
+function renderCell() {
+ for (const [key,[id,off,on]] of Object.entries(controls)) {
+  const button = byId(id);
+  button.textContent = state[key] ? on : off;
+  button.setAttribute('aria-pressed', String(state[key]));
+ }
+ byId('closeCircuit').disabled = !(state.bridge && state.wire);
+ byId('reverse').disabled = !state.wire;
+ byId('cell').classList.toggle('bridged', state.bridge);
+ byId('cell').classList.toggle('wired', state.wire);
+ byId('cell').classList.toggle('reversed', state.reversed);
+ byId('cuLead').textContent = state.wire ? (state.reversed ? 'Que đỏ (+)' : 'Que đen (−)') : 'Chưa nối';
+ byId('agLead').textContent = state.wire ? (state.reversed ? 'Que đen (−)' : 'Que đỏ (+)') : 'Chưa nối';
+ byId('reading').textContent = state.closed ? (state.reversed ? '−0,459 V' : '+0,459 V') : '— V';
+ byId('cellStatus').textContent = state.closed ? 'Vôn kế: ' + byId('reading').textContent + '. Electron qua dây dẫn: Cu → Ag.' :
+  state.bridge && state.wire ? 'Đã lắp đủ. Bấm Đóng mạch để quan sát.' : 'Cần cầu muối và dây nối để hoàn tất mô hình.';
+}
+for (const [key,[id]] of Object.entries(controls)) {
+ byId(id).onclick = () => {
+  state[key] = !state[key];
+  if (!state.bridge || !state.wire) state.closed = false;
+  if (!state.wire) state.reversed = false;
+  renderCell();
+ };
+}
+byId('resetCell').onclick = () => {
+ Object.keys(state).forEach(key => { state[key] = false; });
+ renderCell();
+};
+renderCell();
+const clock = byId('clock');
+const progress = byId('progress');
+const start = byId('start');
+const pause = byId('pause');
+const timerStatus = byId('timerStatus');
+const duration = 120000;
+let remaining = duration;
+let deadline = 0;
+let ticker = null;
+function paintClock() {
+  const seconds = Math.ceil(remaining / 1000);
+  clock.textContent = [Math.floor(seconds / 60), seconds % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
+  clock.classList.toggle('low', seconds <= 10);
+  progress.value = seconds;
+}
+function stopTimer() {
+  clearInterval(ticker);
+  ticker = null;
+  start.disabled = remaining === 0;
+  pause.disabled = true;
+}
+function tick() {
+  remaining = Math.max(0, deadline - performance.now());
+  paintClock();
+  if (remaining === 0) {
+    stopTimer();
+    timerStatus.textContent = 'Hết giờ! Mời Thầy/Cô quay chọn nhóm.';
+  }
+}
+start.onclick = () => {
+  if (ticker !== null || remaining === 0) return;
+  deadline = performance.now() + remaining;
+  start.disabled = true;
+  pause.disabled = false;
+  timerStatus.textContent = 'Đang đếm ngược';
+  ticker = setInterval(tick, 80);
+  tick();
+};
+pause.onclick = () => {
+  tick();
+  if (remaining === 0) return;
+  stopTimer();
+  start.textContent = 'Tiếp tục';
+  timerStatus.textContent = 'Đã tạm dừng';
+};
+byId('reset').onclick = () => {
+  remaining = duration;
+  stopTimer();
+  paintClock();
+  start.textContent = 'Bắt đầu 120 giây';
+  timerStatus.textContent = 'Sẵn sàng';
+};
+
+const wheelDialog = byId('wheelDialog');
+byId('openWheel').onclick = () => wheelDialog.showModal();
+byId('closeWheel').onclick = () => wheelDialog.close();
+const wheel = byId('wheel');
+const spin = byId('spin');
+const result = byId('result');
+const groupCount = 8;
+const sector = 360 / groupCount;
+for (let index = 0; index < groupCount; index++) {
+  const angle = index * sector * Math.PI / 180;
+  const label = document.createElement('span');
+  label.textContent = index + 1;
+  label.style.left = (50 + 34 * Math.sin(angle)) + '%';
+  label.style.top = (50 - 34 * Math.cos(angle)) + '%';
+  wheel.append(label);
+}
+let rotation = 0;
+spin.onclick = async () => {
+  if (spin.disabled) return;
+  spin.disabled = true;
+  result.textContent = 'Đang quay…';
+  const index = crypto.getRandomValues(new Uint32Array(1))[0] % groupCount;
+  const target = (360 - index * sector) % 360;
+  const next = rotation + 5 * 360 + (target - rotation % 360 + 360) % 360;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const animation = wheel.animate([
+      {transform: 'rotate(' + rotation + 'deg)'},
+      {transform: 'rotate(' + next + 'deg)'}
+    ], {duration: 3200, easing: 'cubic-bezier(.12,.68,.12,1)', fill: 'forwards'});
+    await animation.finished;
+    animation.cancel();
+  }
+  rotation = target;
+  wheel.style.transform = 'rotate(' + rotation + 'deg)';
+  result.textContent = 'Mời Nhóm ' + (index + 1) + ' phát biểu!';
+  spin.disabled = false;
+};
+function escapeText(text){
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function sup(charge){return '<sup>'+escapeText(charge.replace(/-/g,'−'))+'</sup>'}
+function sub(count){return '<sub>'+escapeText(count)+'</sub>'}
+function render(raw){
+  var text=raw.replace(/\bE0(?![\p{L}\p{M}\d])/gu,'E^0').replace(/<=+>|<-+>|⇋/g,'⇌').replace(/-+>/g,'→');
+  var tokens=/\^([0-9]*[+\-−]|[0-9]+)|_([0-9]+)|(?<![\p{L}\p{M}])((?:\d+)?(?:e(?=[+\-−])|(?:[A-Z][a-z]?\d*|[)\]]\d*|[(\[])+))(\^?[0-9]*[+\-−](?![\p{L}\p{M}\d]))?(?![\p{L}\p{M}\d])/gu;
+  var html='', previous=0;
+  text.replace(tokens,function(match,explicitSup,explicitSub,formula,charge,offset){
+    html+=escapeText(text.slice(previous,offset));
+    previous=offset+match.length;
+    if(explicitSup){html+=sup(explicitSup);return match;}
+    if(explicitSub){html+=sub(explicitSub);return match;}
+    var monoIon=charge && /^[+\-−]$/.test(charge) && formula.match(/^([([]*\d*[A-Z][a-z]?)(\d+)$/);
+    if(monoIon){formula=monoIon[1];charge=monoIon[2]+charge;}
+    html+=escapeText(formula).replace(/([A-Za-z)\]])(\d+)/g,function(_,part,count){return part+sub(count)});
+    if(charge)html+=sup(charge.replace(/^\^/,''));
+    return match;
+  });
+  return (html+escapeText(text.slice(previous))).replace(/\n/g,'<br>');
+}
+
+const upper = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻';
+const lower = '₀₁₂₃₄₅₆₇₈₉';
+const notation = '0123456789+−';
+for (const field of document.querySelectorAll('.worksheet textarea')) {
+ let raw, formatted;
+ field.addEventListener('blur', () => {
+  raw = field.value;
+  formatted = render(raw)
+   .replace(/<(sup|sub)>([0-9+−]+)<\/\1>/g, (_, tag, value) =>
+    Array.from(value, character => (tag === 'sup' ? upper : lower)[notation.indexOf(character)]).join(''))
+   .replace(/<br>/g, '\n')
+   .replace(/&(amp|lt|gt);/g, (_, entity) => ({amp:'&',lt:'<',gt:'>'})[entity]);
+  if (formatted !== raw) field.value = formatted;
+ });
+ field.addEventListener('focus', () => {
+  if (raw !== undefined && field.value === formatted && raw !== formatted) field.value = raw;
+ });
+}
+const fullscreenButton = byId('fullscreen');
+const welcome = byId('fs');
+const experiment = document.querySelector('main');
+const fullElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+function updateFullscreenButton() {
+ const active = Boolean(fullElement());
+ fullscreenButton.setAttribute('aria-pressed', String(active));
+ fullscreenButton.textContent = active ? 'Thoát toàn màn hình' : '⛶ Toàn màn hình';
+}
+function openExperiment() {
+ welcome.hidden = true;
+ experiment.inert = false;
+ fullscreenButton.focus();
+}
+async function enterFullscreen() {
+ const root = document.documentElement;
+ const request = root.requestFullscreen || root.webkitRequestFullscreen;
+ if (!request) throw new Error('Fullscreen unavailable');
+ await request.call(root);
+}
+byId('fsgo').onclick = async () => {
+ try { await enterFullscreen(); openExperiment(); }
+ catch { byId('fsHelp').textContent = 'Trình duyệt chưa cho phép toàn màn hình. Thầy có thể nhấn F11 hoặc chọn Tiếp tục.'; }
+};
+byId('fsno').onclick = openExperiment;
+document.addEventListener('keydown', event => {
+ if (!welcome.hidden && event.key === 'Enter' && event.target !== byId('fsno')) {
+  event.preventDefault();
+  byId('fsgo').click();
+ }
+});
+fullscreenButton.onclick = async () => {
+ try {
+  if (fullElement()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else await enterFullscreen();
+ } catch {
+  alert('Hãy mở tệp HTML trực tiếp trong Chrome hoặc Edge và nhấn F11 để trình chiếu toàn màn hình.');
+ }
+};
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+</script>
+</body>
+</html>
